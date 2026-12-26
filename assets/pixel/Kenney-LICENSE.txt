@@ -1,0 +1,10 @@
+Tiny Town — Kenney
+Author: Kenney (https://kenney.nl/)
+Original asset page: https://kenney.nl/assets/tiny-town
+License: Creative Commons CC0 1.0 Universal
+Legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Tile files obtained from the public CC0 mirror:
+https://github.com/shorepine/kenney/tree/main/2d/Tiny%20Town/Tiles
+
+The garden is an original arrangement for this demo. It uses Kenney's
+tile_0001.png, tile_0002.png, tile_0005.png, tile_0015.png and tile_0016.png.

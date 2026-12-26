@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6ed">
+  <title>Pixel Workbench · 像素工作台</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="workbench-192.png" type="image/png">
+  <script src="vendor/qr/qrcode.js" defer></script>
+  <script src="mobile-sync.js" defer></script>
+  <script src="pixel-workbench.js" defer></script>
+  <script src="workbench-organizer.js" defer></script>
+  <script src="academic-rules.js" defer></script>
+  <script src="academics.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3ZM4 9h16m-10 0v10"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M9 2h6v2H9zM7 4h2v2H7zm8 0h2v2h-2zM5 6h2v7H5zm12 0h2v7h-2zM3 13h2v4H3zm16 0h2v4h-2z"/><path d="M3 15h18v2H3zm5 3h2v2H8zm6 0h2v2h-2zm-4 2h4v2h-4z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M6 2h12v2H6zM2 6h2v12H2zm18 0h2v12h-2zm-2-2h2v2h-2zM4 4h2v2H4zm2 18h12v-2H6zm12-2h2v-2h-2zM4 20h2v-2H4zm7-14h2v7h-2zm2 7h2v2h-2zm2 2h2v2h-2z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m13 6 5 5M4 20l4.6-1 11-11a2 2 0 0 0 0-2.8l-.8-.8a2 2 0 0 0-2.8 0l-11 11L4 20Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M13 11h7v2h-7v7h-2v-7H4v-2h7V4h2v7Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M7 19H5V17H7V19ZM19 19H17V17H19V19ZM9 15V17H7V15H9ZM17 17H15V15H17V17ZM11 15H9V13H11V15ZM15 15H13V13H15V15ZM13 13H11V11H13V13ZM11 11H9V9H11V11ZM15 11H13V9H15V11ZM9 9H7V7H9V9ZM17 9H15V7H17V9ZM7 7H5V5H7V7ZM19 7H17V5H19V7Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4 20a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M16 17H13V19H15V21H9V19H11V17H8V15H16V17ZM18 5H22V11H20V7H18V11H20V13H18V15H16V5H8V15H6V13H4V11H6V7H4V11H2V5H6V3H18V5Z"/></symbol>
+    <symbol id="i-path" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M13 22h-2v-2h2v2Zm-2-2H9v-2h2v2Zm4 0h-2v-2h2v2Zm-6-2H7v-2h2v2Zm8 0h-2v-2h2v2ZM7 16H5v-2h2v2Zm12 0h-2v-2h2v2ZM5 14H3v-2h2v2Zm16 0h-2v-2h2v2ZM3 12H1V6h2v6Zm20 0h-2V6h2v6ZM13 8h-2V6h2v2ZM5 6H3V4h2v2Zm6 0H9V4h2v2Zm4 0h-2V4h2v2Zm6 0h-2V4h2v2ZM9 4H5V2h4v2Zm10 0h-4V2h4v2Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M7 3h12v18H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 15a2 2 0 0 1 2-2h12M9 7h6m-6 4h4"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-6 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-9V3M7 15h10"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M5 2h6v2H5zm10 0h4v2h-4zM5 10h6v2H5zm10 0h4v2h-4zm4-6h2v6h-2zm-8 0h2v6h-2zM3 4h2v6H3zM0 18h2v4H0zm14 0h2v4h-2zm8 0h2v4h-2zM4 14h8v2H4zm12 0h4v2h-4zM2 16h2v2H2zm10 0h2v2h-2zm8 0h2v2h-2z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C9 3 4 8 5 14c1 5 8 6 12 1 2-2 3-7 3-11ZM4 20l9-9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M12 4v10m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m8 0h6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M4 2h16v2H4zm0 18h16v2H4zM2 4h2v16H2zm18 0h2v16h-2z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M5 4h14v2H5zm0 16h14v2H5zM3 10h2v10H3zm0-4h2v2H3zm16 0h2v2h-2zm0 4h2v10h-2zM3 8h18v2H3zm12-6h2v2h-2zM7 2h2v2H7z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M4 11v2h16v-2zm12 2v2h2v-2zm-2 2v2h2v-2zm-2 2v2h2v-2zm4-6V9h2v2z"/><path d="M14 15V7h2v8zm-2 2V5h2v12z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" shape-rendering="crispEdges" fill="currentColor" stroke="none"><path d="M4 2h2v20H4z"/><path d="M4 4h16v2H4zm12 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zM4 12h16v2H4z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c4 0 6 12 10 12h5m-4-4 4 4-4 4M3 18h3c1.6 0 2.7-1.5 3.8-3.5m3.4-5C14 7.4 15 6 16 6h5m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  </svg>
+
+  <div id="launch-help" class="launch" role="status">
+    <h1>个人工作台</h1>
+    <p id="launch-message">正在连接工作台…</p>
+  </div>
+
+  <div id="application" class="app" hidden>
+    <aside class="sidebar">
+      <button class="brand" data-view="overview" type="button">
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-logo"/></svg></span>
+        <span><strong>个人工作台</strong><small>计划与提醒</small></span>
+      </button>
+      <nav class="navigation" aria-label="工作台导航">
+        <div class="nav-group">
+          <span class="nav-label">工作台</span>
+          <button data-view="overview" type="button"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>总览</button>
+          <button data-view="plans" type="button"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>每日计划</button>
+          <button data-view="desk" type="button"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>DDL 清单<span class="nav-count" id="nav-urgent" hidden></span></button>
+        </div>
+        <div class="nav-group" id="direction-nav">
+          <span class="nav-label">项目与生活</span>
+          <button data-view="projects" type="button"><span class="nav-area" data-area="campus"></span>项目</button>
+          <button data-view="research" type="button"><span class="nav-area" data-area="research"></span>科研</button>
+          <button data-view="academics" type="button"><span class="nav-area" data-area="study"></span>推免与综测</button>
+          <button data-view="life" type="button"><span class="nav-area" data-area="life"></span>生活</button>
+        </div>
+      </nav>
+      <div class="sidebar-tools">
+        <button class="desk-pet" data-action="next-due" type="button" aria-label="定位最近到期的 DDL" title="最近到期">
+          <img id="desk-pet-image" src="assets/pixel/plus-desk.png" width="176" height="98" alt="">
+          <span>最近到期<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button hidden class="tool-link" data-action="focus" type="button"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>专注计时</span><span id="nav-timer" class="nav-count" hidden></span></button>
+        <button class="tool-link" data-action="reminders" type="button"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>提醒设置</span><span class="status-dot" id="service-dot" hidden></span></button>
+        <button class="profile" data-action="settings" type="button"><span class="avatar" id="avatar">我</span><span><strong id="profile-name">我的工作台</strong><small id="profile-stage">个人设置</small></span><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb"><span>工作台</span><span aria-hidden="true">/</span><strong id="breadcrumb">总览</strong></div>
+        <div class="top-actions">
+          <button type="button" class="button primary" data-action="new-ddl"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>新建 DDL</button>
+        </div>
+      </header>
+      <main class="main" id="main">
+        <p class="service-warning" id="service-warning" hidden>与本机服务的连接已断开。重新打开工作台后可继续保存。</p>
+        <header class="page-heading" id="page-heading">
+          <div class="heading-copy">
+            <div class="overview-date" id="overview-date" hidden><time id="overview-day"></time><span id="overview-weekday"></span></div>
+            <h1 id="page-title" tabindex="-1">总览</h1>
+            <p id="page-subtitle"></p>
+            <canvas id="companion" width="96" height="56" aria-hidden="true"></canvas>
+          </div>
+          <figure class="garden" id="garden" hidden>
+            <canvas id="garden-scene" width="160" height="49" aria-hidden="true"></canvas>
+            <div id="garden-effects" aria-hidden="true"></div>
+            <figcaption><span>成长花圃</span><strong id="garden-count" role="status"></strong></figcaption>
+          </figure>
+          <div id="page-actions"></div>
+        </header>
+        <div id="view-content"></div>
+      </main>
+      <footer class="site-footer"><span id="local-data-label">数据存于本机</span><span id="sync-footer" class="sync-footer" hidden></span><div class="footer-actions"><button type="button" class="quiet" data-action="sync">手机同步</button><button type="button" class="quiet" data-action="backup">数据备份</button></div></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-atomic="true"></div>
+  <div id="pixel-effects" aria-hidden="true"></div>
+
+  <dialog id="schedule-plan-dialog" aria-labelledby="schedule-plan-title">
+    <div class="dialog-content">
+      <header class="dialog-header"><h2 id="schedule-plan-title">排入每日计划</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"></button></header>
+      <p id="schedule-plan-item"></p>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer"><button type="button" class="button secondary" data-action="save-scheduled-plan" data-id="tomorrow">排到明天</button><button type="button" class="button primary" data-action="save-scheduled-plan" data-id="today">排到今天</button></footer>
+    </div>
+  </dialog>
+
+  <dialog id="organizer-dialog" class="organizer-dialog" aria-labelledby="organizer-dialog-title">
+    <form id="organizer-form" class="dialog-content">
+      <header class="dialog-header"><h2 id="organizer-dialog-title"></h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"></button></header>
+      <label><span id="organizer-title-label">名称</span><input name="title" maxlength="160" required autofocus></label>
+      <div class="form-row" id="habit-fields" hidden>
+        <label>每日目标（次）<input name="target" type="number" min="1" max="999" step="1" value="1" required disabled></label>
+        <label>开始日期<input name="startDay" type="date" min="0001-01-01" required disabled></label>
+        <p class="form-note" id="habit-target-note">修改目标从今天生效，之前的记录保留原目标。</p>
+      </div>
+      <div class="organizer-fields" id="knowledge-fields" hidden>
+        <div class="form-row">
+          <label><span id="knowledge-date-label">日期</span><input type="date" name="day" min="0001-01-01" max="9999-12-31"></label>
+          <label>来源链接（选填）<input type="url" name="source" maxlength="1200" placeholder="https://"></label>
+        </div>
+        <label><span id="knowledge-body-label">笔记</span><textarea name="body" maxlength="16000" rows="7"></textarea></label>
+      </div>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer"><button type="button" class="quiet danger" data-action="delete-organizer">删除</button><button type="button" class="button secondary" data-action="close">取消</button><button type="submit" class="button primary">保存</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="knowledge-dialog" class="organizer-dialog" aria-labelledby="knowledge-dialog-title">
+    <div class="dialog-content">
+      <header class="dialog-header"><h2 id="knowledge-dialog-title"></h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"></button></header>
+      <div id="knowledge-detail"></div>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer"><button type="button" class="button secondary" data-action="edit-knowledge">编辑</button></footer>
+    </div>
+  </dialog>
+
+  <dialog id="deadline-dialog" aria-labelledby="deadline-dialog-title">
+    <form id="deadline-form" class="dialog-content">
+      <header class="dialog-header"><h2 id="deadline-dialog-title">新建 DDL</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"></button></header>
+      <label>事项<input name="title" maxlength="160" required placeholder="例如 提交答辩材料"></label>
+      <div class="form-row">
+        <label>截止时间<input name="due" type="datetime-local" min="2000-01-01T00:00" max="2099-12-31T23:59" required></label>
+        <label>方向<select name="area"></select></label>
+      </div>
+      <label data-project-field><span data-project-label>关联项目</span><select name="project"></select></label>
+      <fieldset class="subtask-editor">
+        <legend>子项目</legend>
+        <div id="subtask-list"></div>
+        <div class="subtask-add">
+          <input id="subtask-draft" aria-label="新子项目" placeholder="输入子项目，回车连续添加" maxlength="160">
+          <button type="button" class="quiet" data-action="add-subtask">＋ 添加</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>Windows 桌面提醒</legend><div class="checks">
+        <label><input type="checkbox" name="lead" value="4320">提前 3 天</label>
+        <label><input type="checkbox" name="lead" value="1440">提前 1 天</label>
+        <label><input type="checkbox" name="lead" value="60">提前 1 小时</label>
+        <label><input type="checkbox" name="lead" value="10">提前 10 分钟</label>
+        <label><input type="checkbox" name="lead" value="0">到点</label>
+      </div></fieldset>
+      <label>备注<textarea name="description" maxlength="4000" rows="2" placeholder="选填，提交地址或验收要求"></textarea></label>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer"><button type="button" class="quiet danger" data-action="delete-ddl">删除</button><button type="button" class="button secondary" data-action="close">取消</button><button type="submit" class="button primary">保存 DDL</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="record-dialog" aria-labelledby="record-dialog-title">
+    <form id="record-form" class="dialog-content">
+      <header class="dialog-header"><h2 id="record-dialog-title">写记录</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"></button></header>
+      <p id="record-completion" class="form-note" hidden></p>
+      <label>标题<input name="title" maxlength="160" required placeholder="例如 完成竞赛第一次联调"></label>
+      <div class="form-row three">
+        <label>日期<input type="date" name="day" min="1900-01-01" max="2099-12-31" required></label>
+        <label>方向<select name="area"></select></label>
+        <label>类型<select name="kind"><option value="progress">进展</option><option value="result">成果</option><option value="reflection">复盘</option></select></label>
+      </div>
+      <label id="record-template-field" hidden>记录模板<select name="template"></select></label>
+      <label data-project-field><span data-project-label>关联项目</span><select name="project"></select></label>
+      <label><span data-field-label>做了什么</span><textarea name="field" rows="2" maxlength="16000" placeholder="写下关键进展、产出或证据"></textarea></label>
+      <label><span data-field-label>学到了什么</span><textarea name="field" rows="2" maxlength="16000" placeholder="选填，方法、反馈或踩过的坑"></textarea></label>
+      <label><span data-field-label>下一步</span><textarea name="field" rows="2" maxlength="16000" placeholder="选填，下一次从哪里开始"></textarea></label>
+      <label class="inline-check" id="sync-next-field" hidden><input type="checkbox" name="syncNext">把最后一栏同步为项目的下一步</label>
+      <label class="inline-check" id="plan-ddl-field" hidden><input type="checkbox" name="completePlanDeadline">同时完成原 DDL</label>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer"><button type="button" class="quiet danger" data-action="delete-record">删除</button><button type="button" class="button secondary" data-action="close">取消</button><button type="submit" class="button primary">保存记录</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog" aria-labelledby="project-dialog-title">
+    <form id="project-form" class="dialog-content">
+      <header class="dialog-header"><h2 id="project-dialog-title">新建项目</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"></button></header>
+      <label><span data-project-copy="title">项目名称</span><input name="title" maxlength="120" required></label>
+      <div class="form-row"><label>方向<select name="area"></select></label><label>进度<select name="stage"></select></label></div>
+      <div class="form-row">
+        <label><span data-project-copy="lead">负责 / 协作</span><input name="lead" maxlength="120" placeholder="选填"></label>
+        <label id="project-month-field" hidden>团日归档月份<input name="month" type="month" min="2000-01" max="2099-12"></label>
+      </div>
+      <label><span data-project-copy="objective">目标或交付物</span><textarea name="objective" rows="2" maxlength="1000"></textarea></label>
+      <details class="optional-step"><summary>下一步（选填）</summary>
+        <label><span data-project-copy="next">下一步</span><textarea name="next" rows="2" maxlength="500"></textarea></label>
+      </details>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer"><button type="button" class="quiet danger" data-action="delete-project">删除</button><button type="button" class="button secondary" data-action="close">取消</button><button type="submit" class="button primary">保存项目</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="week-dialog" aria-labelledby="week-dialog-title">
+    <div class="dialog-content">
+      <header class="dialog-header"><h2 id="week-dialog-title">本周回顾</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"></button></header>
+      <p class="form-note">DDL 按完成时间统计，每日计划按计划日期统计。回顾可直接编辑和复制。</p>
+      <textarea id="week-text" class="review-text" rows="14" aria-label="本周回顾正文"></textarea>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer"><button type="button" class="button secondary" data-action="save-week">保存复盘</button><button type="button" class="button primary" data-action="copy-week">复制回顾</button></footer>
+    </div>
+  </dialog>
+
+  <dialog id="reminder-dialog" aria-labelledby="reminder-dialog-title">
+    <div class="dialog-content">
+      <header class="dialog-header"><h2 id="reminder-dialog-title">提醒设置</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"></button></header>
+      <p id="reminder-health"></p>
+      <p id="reminder-next" class="form-note"></p>
+      <label class="inline-check" id="startup-field" hidden><input id="startup-toggle" type="checkbox">登录 Windows 时自动启动提醒服务</label>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer" id="desktop-actions" hidden><button type="button" class="button secondary" data-action="pet-show">显示桌宠</button><button type="button" class="button primary" data-action="test">测试提醒</button></footer>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-dialog-title">
+    <form id="settings-form" class="dialog-content">
+      <header class="dialog-header"><h2 id="settings-dialog-title">个人设置</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"></button></header>
+      <div class="form-row"><label>称呼<input name="name" maxlength="120"></label><label>阶段<input name="stage" maxlength="120" placeholder="例如 大二"></label></div>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer"><button type="submit" class="button primary">保存设置</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="focus-dialog" aria-labelledby="focus-dialog-title">
+    <form id="focus-form" class="dialog-content">
+      <header class="dialog-header"><h2 id="focus-dialog-title">专注计时</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"></button></header>
+      <label>本次想做的事<input name="title" maxlength="120" placeholder="选填"></label>
+      <div class="focus-time" id="focus-time">25:00</div>
+      <div class="segments" id="focus-durations"><button type="button" data-action="duration" data-id="10">10 分钟</button><button type="button" data-action="duration" data-id="25">25 分钟</button><button type="button" data-action="duration" data-id="50">50 分钟</button></div>
+      <p class="form-note" id="focus-summary"></p>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer"><button type="button" class="quiet" data-action="reset-timer">重置</button><button type="submit" class="button primary" id="focus-toggle">开始</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="sync-dialog" aria-labelledby="sync-dialog-title">
+    <form id="sync-form" class="dialog-content">
+      <header class="dialog-header"><h2 id="sync-dialog-title">手机同步</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+      <label>同步地址<input type="url" name="origin" required placeholder="https://你的工作台地址" autocomplete="off"></label>
+      <label>配对密钥<input type="password" name="key" required autocomplete="off" spellcheck="false"></label>
+      <p id="sync-status" role="status" class="form-message">配对后，两端会在有网时加密同步。</p>
+      <input id="sync-mobile-link" type="text" aria-label="手机配对链接" readonly hidden>
+      <section id="sync-qr" hidden>
+        <p>用自己的安卓手机扫码，在平时使用的 Chrome 里打开链接。</p>
+        <img id="sync-qr-image" alt="手机配对二维码" width="196" height="196">
+      </section>
+      <section id="sync-conflicts" hidden>
+        <h3>核对两端的修改</h3>
+        <div id="sync-conflict-list"></div>
+        <div class="actions"><button type="button" class="button secondary" data-sync-preference="local">冲突处用这台的内容</button><button type="button" class="button secondary" data-sync-preference="remote">冲突处用云端的内容</button></div>
+      </section>
+      <footer class="dialog-footer"><button type="button" class="button secondary" id="sync-show-qr" hidden>显示手机配对码</button><button type="button" class="button secondary" id="sync-copy-link" hidden>复制手机配对链接</button><button type="button" class="button primary" id="sync-now" hidden>同步一次</button><button type="submit" class="button primary" id="sync-connect">连接设备</button></footer>
+    </form>
+  </dialog>
+  <dialog id="academic-dialog" aria-labelledby="academic-title"></dialog>
+  <dialog id="backup-dialog" aria-labelledby="backup-dialog-title">
+    <div class="dialog-content">
+      <header class="dialog-header"><h2 id="backup-dialog-title">数据备份</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+      <p>导出 JSON 包含个人设置、专注足迹、项目、DDL 及子项目、打卡、记录及推免与综测资料。导入会补充当前工作台缺少的数据，也支持旧版备份。请妥善保管个人成绩等信息。</p>
+      <input id="backup-input" type="file" accept=".json,application/json" hidden>
+      <p class="form-message" role="status"></p>
+      <footer class="dialog-footer"><button type="button" class="button secondary" data-action="import">导入备份</button><button type="button" class="button primary" data-action="export">导出备份</button></footer>
+    </div>
+  </dialog>
+</body>
+</html>
